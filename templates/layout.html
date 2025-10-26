@@ -1,0 +1,101 @@
+{{ define "layout.html" }}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ if .Title }}{{ .Title }} | Go Blog{{ else }}Go Blog{{ end }}</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+            --background: #f7f7f8;
+            --foreground: #1a1a1a;
+            --accent: #2f6fed;
+            --muted: #6c757d;
+        }
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: var(--background);
+            color: var(--foreground);
+        }
+        header, footer {
+            padding: 1.5rem 0;
+            background: white;
+            border-bottom: 1px solid #e5e5e9;
+        }
+        footer {
+            border-top: 1px solid #e5e5e9;
+            border-bottom: none;
+            margin-top: 3rem;
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        nav a {
+            margin-right: 1rem;
+            text-decoration: none;
+            color: var(--muted);
+        }
+        nav a:hover {
+            color: var(--accent);
+        }
+        main {
+            padding: 2rem 0 3rem;
+        }
+        a.post-link {
+            color: inherit;
+            text-decoration: none;
+        }
+        a.post-link:hover {
+            text-decoration: underline;
+            color: var(--accent);
+        }
+        .post-meta {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+        .tags {
+            margin-top: 0.5rem;
+        }
+        .tag {
+            display: inline-block;
+            background: #e7ecff;
+            color: #4050d2;
+            border-radius: 999px;
+            padding: 0.15rem 0.65rem;
+            font-size: 0.75rem;
+            margin-right: 0.4rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1 style="margin: 0;">Go Blog</h1>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/posts/1">Featured</a>
+                <a href="https://go.dev/doc/" target="_blank" rel="noreferrer">Go Docs</a>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <div class="container">
+            {{ if eq .ContentTemplate "home" }}
+            {{ template "home" .Content }}
+            {{ else if eq .ContentTemplate "post" }}
+            {{ template "post" .Content }}
+            {{ end }}
+        </div>
+    </main>
+    <footer>
+        <div class="container">
+            <small>&copy; {{ .Now.Year }} Go Blog. Built with Go templates.</small>
+        </div>
+    </footer>
+</body>
+</html>
+{{ end }}

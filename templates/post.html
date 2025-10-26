@@ -1,0 +1,19 @@
+{{ define "post" }}
+<article>
+    <p><a href="/">&larr; Back to all posts</a></p>
+    <h1>{{ .Post.Title }}</h1>
+    <p class="post-meta">
+        {{ .Post.PublishedAt.Format "Jan 2, 2006" }} · {{ .Post.Author }}
+    </p>
+    <div style="line-height: 1.7; margin-top: 1.5rem;">
+        <p>{{ .Post.Content }}</p>
+    </div>
+    {{ if .Post.Tags }}
+    <div class="tags" style="margin-top: 1.5rem;">
+        {{ range .Post.Tags }}
+        <span class="tag">{{ . }}</span>
+        {{ end }}
+    </div>
+    {{ end }}
+</article>
+{{ end }}

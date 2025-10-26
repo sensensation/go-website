@@ -1,0 +1,27 @@
+{{ define "home" }}
+<section>
+    <p class="post-meta">A tiny blog built with Go, templates, and an in-memory store.</p>
+    {{ if .Posts }}
+        {{ range .Posts }}
+            <article style="margin-top: 2rem;">
+                <h2 style="margin-bottom: 0.25rem;">
+                    <a class="post-link" href="/posts/{{ .ID }}">{{ .Title }}</a>
+                </h2>
+                <p class="post-meta">
+                    {{ .PublishedAt.Format "Jan 2, 2006" }} · {{ .Author }}
+                </p>
+                <p>{{ .Summary }}</p>
+                {{ if .Tags }}
+                <div class="tags">
+                    {{ range .Tags }}
+                    <span class="tag">{{ . }}</span>
+                    {{ end }}
+                </div>
+                {{ end }}
+            </article>
+        {{ end }}
+    {{ else }}
+        <p>No posts published yet. Check back soon!</p>
+    {{ end }}
+</section>
+{{ end }}
